@@ -6,6 +6,18 @@ this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 ## [Unreleased]
 
+### Added
+- `truenas_filesystem_directory` resource: a plain directory inside a
+  dataset, made with `filesystem.mkdir`, for a folder that shouldn't be a
+  dataset of its own. Its parent must exist; a directory already at the path
+  is adopted as is. A new directory inherits its parent's ACL (owner and ACL
+  are set with `truenas_filesystem_acl` or `truenas_filesystem_permissions`).
+  `mode` is optional: when set it is given at creation and kept with
+  `filesystem.setperm`; when unset, a failed chmod is ignored, so a directory
+  under a RESTRICTED NFSv4 ACL keeps the ACL it inherited. TrueNAS has no API
+  to remove a directory, so destroying it only removes it from state, like
+  `truenas_filesystem_permissions`.
+
 ## [1.9.3] - 2026-11-16
 
 ### Fixed

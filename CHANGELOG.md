@@ -17,6 +17,12 @@ this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
   to delete a single file, so destroying it only removes it from state, like
   `truenas_filesystem_permissions`.
 
+### Security
+- Build with Go 1.26.12 and `golang.org/x/net` v0.64.0, which fix
+  GO-2026-7051 and GO-2026-7052 (`net/http`, `x/net` HTTP/2 and IDNA) that
+  govulncheck reports on reachable code (`x/crypto`, `x/sys`, `x/text` and
+  friends move with them).
+
 ## [1.9.3] - 2026-11-16
 
 ### Fixed

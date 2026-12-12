@@ -7,6 +7,16 @@ this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 ## [Unreleased]
 
 ### Added
+- `truenas_filesystem_directory` resource: a plain directory inside a
+  dataset, made with `filesystem.mkdir`, for a folder that shouldn't be a
+  dataset of its own. Its parent must exist; a directory already at the path
+  is adopted as is. A new directory inherits its parent's ACL (owner and ACL
+  are set with `truenas_filesystem_acl` or `truenas_filesystem_permissions`).
+  `mode` is optional: when set it is given at creation and kept with
+  `filesystem.setperm`; when unset, a failed chmod is ignored, so a directory
+  under a RESTRICTED NFSv4 ACL keeps the ACL it inherited. TrueNAS has no API
+  to remove a directory, so destroying it only removes it from state, like
+  `truenas_filesystem_permissions`.
 - `truenas_filesystem_file` resource: a file on a pool. Its content comes
   from `content` (text) or `content_base64` (binary), both write-only, or from
   `source`, a file on the machine running Terraform that is streamed to
@@ -16,6 +26,12 @@ this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
   made on the NAS is noticed by size and modification time. TrueNAS has no API
   to delete a single file, so destroying it only removes it from state, like
   `truenas_filesystem_permissions`.
+
+### Security
+- Build with Go 1.26.12 and `golang.org/x/net` v0.64.0, which fix
+  GO-2026-7051 and GO-2026-7052 (`net/http`, `x/net` HTTP/2 and IDNA) that
+  govulncheck reports on reachable code (`x/crypto`, `x/sys`, `x/text` and
+  friends move with them).
 
 ## [1.9.3] - 2026-11-16
 

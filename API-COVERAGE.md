@@ -283,6 +283,7 @@ acceptance-test skip; `truenas_lxc_config` and
 
 | Terraform resource | API namespace |
 |---|---|
+| `truenas_filesystem_directory` | `filesystem` (`mkdir`/`stat`/`setperm`; a plain directory inside a dataset, adopted when it exists, keyed by path; no delete API, so destroy only forgets it) |
 | `truenas_filesystem_permissions` | `filesystem` (`setperm`/`stat`; declarative mode/uid/gid on an existing path, keyed by path rather than a TrueNAS-assigned id) |
 | `truenas_filesystem_acl` | `filesystem` (`setacl`/`getacl`; declarative NFS4/POSIX1E ACL on an existing path) |
 | `truenas_acl_template` | `filesystem.acltemplate` (reusable named ACL templates; never touches TrueNAS's 9 builtin templates unless one is explicitly imported) |

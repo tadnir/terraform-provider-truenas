@@ -80,6 +80,7 @@ SUBCATEGORY = {
     "filesystem_file": "Filesystem Permissions & ACLs",
     "filesystem_permissions": "Filesystem Permissions & ACLs",
     "filesystem_acl": "Filesystem Permissions & ACLs",
+    "filesystem_directory": "Filesystem Permissions & ACLs",
     "acl_template": "Filesystem Permissions & ACLs",
     # Apps & containers
     "app": "Apps & Containers",
